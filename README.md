@@ -2,7 +2,7 @@
 
 Hold a helmet in your palm, carry a chestplate by the top, and tell your trimmed armor apart without leaving the hotbar. **[Punchy] Just 3D Armors** is a Minecraft Java Edition resource pack that adds item-specific first-person poses, 3D armor, and inventory icons that show the trim pattern and material.
 
-[GitHub Releases](https://github.com/WangHow0219/Punchy-Just-3D-Armors/releases/latest) | [Base pack on Modrinth](https://modrinth.com/resourcepack/punchy-just-3d-armors) | [Trim add-on on Modrinth](https://modrinth.com/resourcepack/punchy-just-3d-armors-trim-add-on) | [Changelog](CHANGELOG.md)
+[GitHub Releases](https://github.com/WangHow0219/Punchy-Just-3D-Armors/releases) | [Base pack on Modrinth](https://modrinth.com/resourcepack/punchy-just-3d-armors) | [Trim add-on on Modrinth](https://modrinth.com/resourcepack/punchy-just-3d-armors-trim-add-on) | [Changelog](CHANGELOG.md)
 
 ![3D armor sets and elytra displayed on armor stands](media/Screenshots/2026-12-18_09.56.28.jpg)
 
@@ -14,7 +14,7 @@ Hold a helmet in your palm, carry a chestplate by the top, and tell your trimmed
 
 ## Optional Trim Add-on
 
-The **Trim add-on requires the base pack**. It makes trims glow on held armor, players, and armor stands, keeping the selected trim material's color and extending the pattern over raised knee guards. The glow is a visual effect, not a light source.
+The **Trim add-on requires the base pack**. It makes trims glow on held armor, players, and armor stands without shaders, keeping the selected trim material's color and extending the pattern over raised knee guards. On Minecraft 26.3, the **v1.1.0 add-on** also keeps worn trim patterns visible with supported shader packs and adds labPBR emission masks for them. The glow is a visual effect, not a light source.
 
 ![Armor stands wearing glowing trims in different materials](media/Screenshots/2026-12-18_09.55.14.jpg)
 
@@ -29,7 +29,7 @@ Optional: [Jacaranda](https://modrinth.com/mod/jacaranda) adds enchantment visua
 
 ## Installation
 
-1. Download the **base pack ZIP** and, if you want glowing trims, the **Trim add-on ZIP**. On GitHub, use the ZIPs under **Assets**, not the **Source code** archives.
+1. Download the **base pack v1.0.0 ZIP** and, if desired, the **Trim add-on v1.1.0 ZIP** for Minecraft 26.3. On GitHub, use the resource pack ZIPs under **Assets**, not the **Source code** archives. The v1.1.0 release updates only the add-on; keep using the existing base pack.
 2. In Minecraft, open **Options > Resource Packs > Open Pack Folder**. Put the ZIPs there without extracting them.
 3. Enable the base pack above **Punchy!**. If using the Trim add-on, move it above the base pack. The order from top to bottom is:
 
@@ -45,18 +45,36 @@ The screenshot also shows **Fluid & Foolish**, which is optional.
 
 ## Troubleshooting
 
-- **Trims don't glow:** Check the pack order and try disabling external shaders or other packs that replace item or entity shaders. The add-on uses Minecraft's core shaders.
+- **Trims don't glow:** Check the pack order. Without a shader pack, the add-on uses Minecraft's core shaders. With a shader pack, trim visibility and emission are separate: the shader must support and enable an emission mode for that surface.
 - **Hand poses look different:** Test in a clean Punchy! profile. Saved pose overrides can take precedence over the pack's defaults.
+
+### Shader compatibility
+
+These results are for **Trim add-on v1.1.0** on Minecraft 26.3 with Iris 1.12.3. Static worn-trim textures and labPBR emission masks are included in a single ZIP. No custom shader patch, additional compatibility mod, or PBR setting change is needed just to show the worn patterns on the tested shader packs. For emission, use a shader mode that reads labPBR emission or the shader's own trim glow option. The resource pack does not enable these options for you.
+
+| Shader pack | Tested setting | Worn pattern | Worn glow |
+| --- | --- | --- | --- |
+| Complementary Unbound r5.10.1 | labPBR (RP Required) | Visible | Yes |
+| Complementary Unbound r5.10.1 | Integrated PBR+ with trim glow enabled | Visible | Yes |
+| Solas v3.9 | Advanced Materials with built-in trim glow disabled | Visible | Yes |
+| Photon v1.4 | labPBR texture format | Visible | Yes |
+| BSL v10.1.9 | Advanced Materials; labPBR 1.3 | Visible | Yes |
+| Bliss v2.1.2 | LabPBR emissives only | Visible | Yes |
+| ARTShade v0.4B | No relevant material setting found during the test | Visible | Not observed |
+| Super Duper Vanilla | Lab PBR 1.3 | Visible | Not observed |
+
+This table covers worn armor on armor stands in the tested scene. Held armor is rendered separately, so a held trim can glow even when the worn trim does not. These results do not imply that emission is enabled by default or that every version of a shader pack behaves identically.
 
 ## Build and Test
 
-From the repository root on Windows, run the build script with the built-in `tar.exe` available:
+From the repository root on Windows, keep `tar.exe` available and run the command for the pack you want to build:
 
 ```powershell
 .\scripts\build.cmd
+.\scripts\build.cmd trim 'C:\path\to\Minecraft-26.3-client.jar'
 ```
 
-The script packages [`src/Base-Pack/`](src/Base-Pack/) and [`src/Trim-Addon/`](src/Trim-Addon/) into two ZIPs in `dist/`. Move existing ZIPs out of `dist/` before rebuilding. For a new release, update the version in the build script and pack metadata.
+With no arguments, the script builds [`src/Base-Pack/`](src/Base-Pack/). The `trim` command builds [`src/Trim-Addon/`](src/Trim-Addon/) and uses the Minecraft 26.3 client JAR to generate the static trim textures and labPBR masks. Both commands write to `releasedFile/` without overwriting existing ZIPs. Update only the version of the pack you are releasing in the build script and that pack's metadata.
 
 Test both hands, equipped armor, armor stands, and the inventory and hotbar icons. With the optional add-on enabled, check a trimmed piece in low light, including the pattern on the raised knee guards.
 

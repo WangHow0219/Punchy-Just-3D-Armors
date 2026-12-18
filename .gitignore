@@ -8,6 +8,7 @@
 !/media/**
 !/scripts/
 !/scripts/*.cmd
+!/scripts/build-static-trims.ps1
 *.bak
 *.zip
 *.jar
