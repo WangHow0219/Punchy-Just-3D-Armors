@@ -16,7 +16,7 @@ Hold a helmet in your palm, carry a chestplate by the top, and tell your trimmed
 
 The **Trim add-on requires the base pack**. It makes trims glow on held armor, players, and armor stands without shaders, keeping the selected trim material's color and extending the pattern over raised knee guards. On Minecraft 26.3, the **v1.1.0 add-on** also keeps worn trim patterns visible with supported shader packs and adds labPBR emission masks for them. The glow is a visual effect, not a light source.
 
-![Armor stands wearing glowing trims in different materials](media/Screenshots/2026-12-18_09.55.14.jpg)
+![Glowing armor trims on armor stands at night with Complementary Shaders](media/Project%20page/Complementary%20Shaders_night.png)
 
 ## Requirements
 
