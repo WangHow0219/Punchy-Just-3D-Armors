@@ -1,0 +1,4 @@
+src/** -text
+media/** binary
+*.md text eol=lf
+*.cmd text eol=crlf
