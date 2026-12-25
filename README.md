@@ -14,7 +14,7 @@ Hold a helmet in your palm, carry a chestplate by the top, and tell your trimmed
 
 ## Optional Trim Add-on
 
-The **Trim add-on requires the base pack**. It makes trims glow on held armor, players, and armor stands without shaders, keeping the selected trim material's color and extending the pattern over raised knee guards. On Minecraft 26.3, the **v1.1.0 add-on** also keeps worn trim patterns visible with supported shader packs and adds labPBR emission masks for them. The glow is a visual effect, not a light source.
+The **Trim add-on requires the base pack**. It makes trims glow on held armor, players, and armor stands without shaders, keeping the selected trim material's color and extending the pattern over raised knee guards. On Minecraft 26.3, the **v1.1.1 add-on** supports worn-trim glow without shader packs, with supported Iris shader packs via labPBR, and with [ImmersiveVFX](https://www.curseforge.com/minecraft/mc-mods/immersivevfx) via Entity Texture Features (ETF). All three paths are included in one ZIP. The glow is a visual effect, not a light source.
 
 ![Glowing armor trims on armor stands at night with Complementary Shaders](media/Project%20page/Complementary%20Shaders_night.png)
 
@@ -29,7 +29,7 @@ Optional: [Jacaranda](https://modrinth.com/mod/jacaranda) adds enchantment visua
 
 ## Installation
 
-1. Download the **base pack v1.0.0 ZIP** and, if desired, the **Trim add-on v1.1.0 ZIP** for Minecraft 26.3. On GitHub, use the resource pack ZIPs under **Assets**, not the **Source code** archives. The v1.1.0 release updates only the add-on; keep using the existing base pack.
+1. Download the **base pack v1.0.0 ZIP** and, if desired, the **Trim add-on v1.1.1 ZIP** for Minecraft 26.3. On GitHub, use the resource pack ZIPs under **Assets**, not the **Source code** archives. Replace the old add-on ZIP and keep using the existing base pack.
 2. In Minecraft, open **Options > Resource Packs > Open Pack Folder**. Put the ZIPs there without extracting them.
 3. Enable the base pack above **Punchy!**. If using the Trim add-on, move it above the base pack. The order from top to bottom is:
 
@@ -65,6 +65,14 @@ These results are for **Trim add-on v1.1.0** on Minecraft 26.3 with Iris 1.12.3.
 
 This table covers worn armor on armor stands in the tested scene. Held armor is rendered separately, so a held trim can glow even when the worn trim does not. These results do not imply that emission is enabled by default or that every version of a shader pack behaves identically.
 
+### ImmersiveVFX compatibility
+
+Worn trim glow was tested with [ImmersiveVFX 2.4.0](https://www.curseforge.com/minecraft/mc-mods/immersivevfx) and ETF 7.2.11 on Minecraft 26.3. Enable emissive textures and armor/trim support in ETF. ImmersiveVFX itself is optional.
+
+![Glowing armor trims with ImmersiveVFX](media/Project%20page/ImmersiveVFX-trims.png)
+
+[Additional ImmersiveVFX screenshot](media/Project%20page/ImmersiveVFX-trims-alt.png)
+
 ## Build and Test
 
 From the repository root on Windows, keep `tar.exe` available and run the command for the pack you want to build:
@@ -74,7 +82,7 @@ From the repository root on Windows, keep `tar.exe` available and run the comman
 .\scripts\build.cmd trim 'C:\path\to\Minecraft-26.3-client.jar'
 ```
 
-With no arguments, the script builds [`src/Base-Pack/`](src/Base-Pack/). The `trim` command builds [`src/Trim-Addon/`](src/Trim-Addon/) and uses the Minecraft 26.3 client JAR to generate the static trim textures and labPBR masks. Both commands write to `releasedFile/` without overwriting existing ZIPs. Update only the version of the pack you are releasing in the build script and that pack's metadata.
+With no arguments, the script builds [`src/Base-Pack/`](src/Base-Pack/). The `trim` command builds [`src/Trim-Addon/`](src/Trim-Addon/) and uses the Minecraft 26.3 client JAR to generate the static trim textures, labPBR masks, and ETF emissive textures. Both commands write to `releasedFile/` without overwriting existing ZIPs. Update only the version of the pack you are releasing in the build script and that pack's metadata.
 
 Test both hands, equipped armor, armor stands, and the inventory and hotbar icons. With the optional add-on enabled, check a trimmed piece in low light, including the pattern on the raised knee guards.
 

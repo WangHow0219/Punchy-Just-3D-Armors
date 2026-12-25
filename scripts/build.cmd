@@ -2,7 +2,7 @@
 setlocal
 pushd "%~dp0.." || exit /b 1
 set "base_version=1.0.0"
-set "trim_version=1.1.0"
+set "trim_version=1.1.1"
 set "output_dir=releasedFile"
 set "base=%output_dir%\Punchy_Just-3D-Armors_v%base_version%.zip"
 set "trim=%output_dir%\Punchy_Just-3D-Armors_Trim-addon_v%trim_version%.zip"

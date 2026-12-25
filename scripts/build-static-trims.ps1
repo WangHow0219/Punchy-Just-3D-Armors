@@ -56,16 +56,21 @@ function Write-TrimTextures($sourceFile, $target, $maps) {
 
         foreach ($palette in $maps.Keys) {
             $image = [Drawing.Bitmap]::new($original.Width, $original.Height, [Drawing.Imaging.PixelFormat]::Format32bppArgb)
+            $emissiveImage = [Drawing.Bitmap]::new($original.Width, $original.Height, [Drawing.Imaging.PixelFormat]::Format32bppArgb)
             try {
                 $colors = $maps[$palette]
                 foreach ($pixel in $pixels) {
                     $color = $colors[$pixel[3]]
                     if ($null -eq $color) { throw "Unknown base palette color in $($sourceFile.FullName)" }
                     $image.SetPixel($pixel[0], $pixel[1], [Drawing.Color]::FromArgb($pixel[2], $color.R, $color.G, $color.B))
+                    if ($pixel[2] -eq 252) {
+                        $emissiveImage.SetPixel($pixel[0], $pixel[1], [Drawing.Color]::FromArgb(255, $color.R, $color.G, $color.B))
+                    }
                 }
                 $image.Save((Join-Path $target "$($sourceFile.BaseName)_$palette.png"), [Drawing.Imaging.ImageFormat]::Png)
                 $specular.Save((Join-Path $target "$($sourceFile.BaseName)_${palette}_s.png"), [Drawing.Imaging.ImageFormat]::Png)
-            } finally { $image.Dispose() }
+                $emissiveImage.Save((Join-Path $target "$($sourceFile.BaseName)_${palette}_e.png"), [Drawing.Imaging.ImageFormat]::Png)
+            } finally { $emissiveImage.Dispose(); $image.Dispose() }
         }
     } finally { $specular.Dispose(); $original.Dispose() }
 }
